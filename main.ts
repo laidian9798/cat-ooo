@@ -55,6 +55,13 @@ if (!LINE.includes(" I have left a hairball on the report you need. ")) {
 if (!LINE.endsWith("Consider it a signature.")) {
   throw new Error("entry line must close by reframing the hairball as a signature");
 }
+// Exactly three sentences: a fourth would explain the joke, and
+// a cat never explains. Count the sentence-ending periods (the
+// line holds no abbreviations, so every period ends a beat).
+const sentenceEnds = LINE.split(".").length - 1;
+if (sentenceEnds !== 3) {
+  throw new Error(`entry line must hold exactly three sentences, got ${sentenceEnds}`);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
